@@ -224,6 +224,8 @@ public class EstabDetailWindow : ThemedWindow, IDisposable
         "lightless"  => "Lightless",
         "glamourer"  => "Glamourer",
         "umbra"      => "Umbra",
+        "playersync" => "PlayerSync",
+        "linkpearl"  => "Linkpearl",
         "mare"       => "Mare Synchronos",
         "lightsync"  => "Lightsync",
         "autre"      => !string.IsNullOrEmpty(s.Name) ? s.Name : "Autre",

@@ -832,6 +832,8 @@ internal static class RpProfileView
         "snowcloak" => "Snowcloak",
         "lightless" => "Lightless",
         "umbra"     => "Umbra",
+        "playersync" => "PlayerSync",
+        "linkpearl" => "Linkpearl",
         "glamourer" => "Glamourer",
         "mare"      => "Mare Synchronos",
         "lightsync" => "Lightsync",

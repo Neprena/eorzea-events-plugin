@@ -32,6 +32,9 @@ internal readonly record struct SeasonSpan(Season Season, DateTime Start, DateTi
 /// la date locale du joueur. Une période officielle remplace l'estimation de la
 /// même occurrence dès qu'elle est connue, en général une à deux semaines avant
 /// l'événement ; une saison pas encore annoncée garde son estimation.
+///
+/// Une exception : Noël commence dès le 1er décembre, avec l'Avent, et non au
+/// début de la Starlight.
 /// </summary>
 internal static class SeasonCalendar
 {
@@ -91,18 +94,35 @@ internal static class SeasonCalendar
 
     /// <summary>
     /// Les périodes d'un thème autour d'une année : les officielles connues,
-    /// puis les estimations qu'aucune d'elles ne remplace.
+    /// puis les estimations qu'aucune d'elles ne remplace. Celles de Noël
+    /// commencent avec l'Avent (<see cref="WithAdvent"/>).
     /// </summary>
     private static IEnumerable<SeasonSpan> Spans(Season season, int year)
     {
         foreach (var span in _official)
-            if (span.Season == season) yield return span;
+            if (span.Season == season) yield return WithAdvent(span);
 
         for (var y = year - 1; y <= year + 1; y++)
         {
             var estimate = Estimate(season, y);
-            if (!_official.Any(o => o.Season == season && SameOccurrence(o, estimate))) yield return estimate;
+            if (!_official.Any(o => o.Season == season && SameOccurrence(o, estimate))) yield return WithAdvent(estimate);
         }
+    }
+
+    /// <summary>
+    /// Le thème de Noël couvre tout l'Avent : il commence le 1er décembre à
+    /// minuit, heure locale, comme le calendrier de l'Avent
+    /// (<see cref="SeasonHunts.Advent"/>), et finit avec la Starlight de
+    /// Square Enix, officielle ou estimée. Seul le début est avancé, après
+    /// que la période officielle a remplacé l'estimation : son arrivée en
+    /// cours de mois ne laisse aucun trou.
+    /// </summary>
+    private static SeasonSpan WithAdvent(SeasonSpan span)
+    {
+        if (span.Season != Season.Christmas) return span;
+
+        var advent = LocalToUtc(new DateTime(span.Start.ToLocalTime().Year, 12, 1));
+        return span.Start > advent ? span with { Start = advent } : span;
     }
 
     /// <summary>À moins d'un mois d'écart, deux périodes sont la même occurrence de l'événement.</summary>

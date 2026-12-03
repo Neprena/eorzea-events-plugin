@@ -295,11 +295,11 @@ internal sealed class RpProfilePage(Configuration config)
     private static readonly string[] AudienceKeys = ["public", "friend", "owner"];
 
     /// <summary>
-    /// Services proposés à la saisie, alignés sur SYNCSHELL_TYPES
+    /// Services proposés à la saisie, alignés sur CHARACTER_SYNCSHELL_TYPES
     /// (src/lib/syncshells.ts). Les services retirés de cette liste restent
     /// affichés par <c>RpProfileView.SyncshellLabel</c> sur les fiches anciennes.
     /// </summary>
-    private static readonly string[] SyncTypeKeys = ["snowcloak", "lightless", "umbra", "autre"];
+    private static readonly string[] SyncTypeKeys = ["snowcloak", "lightless", "umbra", "playersync", "autre"];
 
     /// <summary>Aligné sur MAX_SYNCSHELLS (src/lib/syncshells.ts) et sur le Zod serveur.</summary>
     private const int MaxSyncshells = 5;

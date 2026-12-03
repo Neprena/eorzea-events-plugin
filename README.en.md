@@ -19,6 +19,9 @@
 
 ---
 
+<!--
+Hidden section: the six screenshots in plugin/screenshots/ were never added to the repository. Add them under these names, then remove this comment.
+
 ## Overview
 
 <table>
@@ -53,6 +56,7 @@
     </td>
   </tr>
 </table>
+-->
 
 ## Contents
 
@@ -80,9 +84,9 @@ The plugin is distributed through a custom Dalamud repository.
 
 On first launch, the welcome screen offers two choices: **link a character** or **continue without an account**.
 
-To link a character, log in on it, then click the link button: your browser opens a confirmation page on eorzea.events. Confirm, and the plugin retrieves its access on its own. There is no token to copy.
+To link a character, log in as that character, then click the link button: your browser opens a confirmation page on eorzea.events. Confirm, and the plugin retrieves its access on its own. There is no token to copy.
 
-Each character has its own access. To link another one, log in on it and type `/eorzea link`.
+Each character has its own access. To link another one, log in as that character and type `/eorzea link`.
 
 > [!TIP]
 > Without an account, the essentials remain available. The table below shows what a linked character adds.
@@ -94,8 +98,10 @@ Each character has its own access. To link another one, log in on it and type `/
 | Public profiles of the roleplayers you meet | ✓ | ✓ |
 | RP names and titles on nameplates, chat formatting | ✓ | ✓ |
 | Encounters log | ✓ | ✓ |
+| Open and upcoming contests | ✓ | ✓ |
 | Open a scene, declare yourself available | | ✓ |
 | Your RP profile, RP friends and relationships | | ✓ |
+| Block a character | | ✓ |
 
 ## What the plugin does
 
@@ -117,7 +123,7 @@ flowchart LR
     class S site
 ```
 
-**Around me.** Roleplayers who declared themselves available, sorted by distance: in sight, in this region, elsewhere in the world. "Filters" narrows the list down to your world, a language, a play level or an approach.
+**Around me.** People who declared themselves available, and those who only have the Role-playing status on with a visible profile, marked "RP tag". The list sorts them by distance: in sight, in this region, elsewhere in the world; within each group, people who declared themselves come first. "Filters" narrows the list down to your world, a language, a play level or an approach.
 
 **Encounters.** A log of the characters with a visible profile you crossed paths with, with a private note for each. This log stays on your PC.
 
@@ -125,18 +131,22 @@ flowchart LR
 
 **My RP profile.** Up to three profiles per character, only one of them public, the one you choose. Long texts are written in a dedicated window with formatting buttons and a preview. The banner, portrait and accent colour set on the website are shown, along with your sync codes (Snowcloak, Umbra…), and you choose who can see them.
 
-**Relationships.** Right-clicking a roleplayer offers "Propose a relationship": you pick the tie among nine kinds and the other person receives a request. The relationship appears on both profiles only once they accept.
+**Relationships.** The page gathers the relationship requests you received, the relationships on your published profile and the requests you sent. Its badge counts the requests awaiting your reply. To propose a tie, right-click a character, then **Eorzea Events › Propose a relationship**: you pick the tie among nine kinds and the other person receives a request. The relationship appears on both profiles only once they accept, and an unanswered request expires after 30 days. A request you receive, or a request you sent that has just been accepted, shows up on screen and in the chat. A free-text relationship, for an NPC or someone without a profile, can be added from the page.
 
-**RP friends.** The characters you open the restricted sections of your profile to, added with a right click without any notification being sent. A marker shows when the friendship is mutual, and each friend can carry a private note.
+**RP friends.** The characters you open the restricted sections of your profile to, added with a right click without any notification being sent. A marker shows when the friendship is mutual, and you can attach a private note to each character.
+
+**Discord.** Opens the invite to the official Eorzea Events Discord server in your browser.
+
+**Contests.** Open and upcoming contests, with their prizes, dates and conditions. You enter on the website, with the "Enter on the website" button. With a linked character, each contest shows whether you have already entered. A badge lights up when a contest opens, and the featured contest is announced at the top of the window until you close that banner or enter it.
 
 ### Calendar
 
-**Events.** Events for the next fourteen days, grouped by day, with search and filters. An event's detail gives its full description, times, readable recurrence, poster, venue address, and how many people signed up and are on site. A notification can tell you when an event starts.
+**Events.** Events for the next fourteen days, grouped by day, with search and filters. The event details show its full description, schedule, recurrence in plain language, poster, venue address, and how many people signed up and are on site. A notification can tell you when an event starts.
 
-**Venues.** The directory of RP establishments, searchable by name, server or ward.
+**Venues.** The directory of RP venues, searchable by name or description.
 
 > [!NOTE]
-> With [Lifestream](https://github.com/NightmareXIV/Lifestream) installed, the "Travel there" button on an event or a venue takes you there. Without Lifestream, the button is hidden.
+> With [Lifestream](https://github.com/NightmareXIV/Lifestream) installed, the "Travel there (Lifestream)" button takes you to an event's venue or to a venue whose address is complete. Without Lifestream, or with the "Offer travel through Lifestream" option unticked in the **Notifications** settings tab, the button is hidden.
 
 ### News
 
@@ -146,10 +156,15 @@ The website's news can be read in the plugin, images included. The pinned item s
 
 - **Nameplates.** When a profile is public and the Role-playing status is on, the RP name replaces the character's name, in the profile's colour, and the RP title replaces the title. "RP Avail" replaces the title when the person is available, and a glyph precedes the name of your RP friends. Targeting and right-clicking always reach the actual character.
 - **Chat.** RP names show up in the chat; emotes, out-of-character text and speech get their colours. The message you send is never altered.
-- **Tooltip.** Hold <kbd>Ctrl</kbd> over an available roleplayer to see their RP name, status and at-a-glance summary without opening their profile. The key can be changed, or removed, in the settings.
-- **Right-click on a character.** Read their profile, add them as an RP friend, propose a relationship.
+- **Tooltip.** Hold down <kbd>Ctrl</kbd> while hovering over a character available for RP to see their RP name, status and at-a-glance summary without opening their profile. The key can be changed, or removed, in the settings.
+- **Right-click on a character.** The plugin's entries are grouped in an "Eorzea Events" submenu: view their RP profile, find them on the map, write a private note, add them as an RP friend, propose a relationship or block them, depending on what their profile allows. With a linked character, you can pick "View RP profile" on any character you come across: their profile opens if it is visible in game.
+- **Block.** After confirmation, your characters and that character can no longer propose relationships to each other, add each other as RP friends or join each other's open RPs, and what tied you is removed. No notification is sent. "Unblock" sits in the same place.
 - **Dalamud server info bar.** One entry shows your availability and counts ongoing scenes (R) and events (E). Left click opens the window, right click changes your availability.
 - **Collapse to the title bar.** The main window folds into a single bar, from which you can change your availability.
+
+### Seasonal themes
+
+During the game's seasonal events, from Heavensturn to the Starlight Celebration, the plugin takes on their colours on the dates announced by Square Enix, and each one hides its surprises. Only the Starlight Celebration theme starts earlier, on December 1st. The setting lives under **Settings › Misc › Seasonal themes**: themes follow the date, or you keep the Golden Night all year; the animated decor and the surprises can be turned off separately.
 
 ### Languages
 
@@ -162,9 +177,10 @@ French, English, German, Italian and Spanish. The plugin follows your client's l
 | `/eorzea` | Opens the main window |
 | `/eorzea config` | Opens the settings |
 | `/eorzea link` | Links the logged-in character |
+| `/eorzea relations` | Opens the Relationships page |
 | `/eorzea rp <text>` | Replaces the tokens in the text and copies the result |
 
-`/eorzea rp` replaces tokens with RP names, prints the result in the chat so you can check it, and copies it to the clipboard. All that is left is pasting it with <kbd>Ctrl</kbd>+<kbd>V</kbd>. The plugin sends nothing on your behalf.
+`/eorzea rp` replaces tokens with RP names, prints the result in the chat so you can check it, and copies it to the clipboard. Then paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd>. The plugin sends nothing on your behalf.
 
 | Token | Replaced with |
 |---|---|
@@ -183,9 +199,9 @@ Open the settings with `/eorzea config` or the cog in the plugin installer.
 |---|---|
 | **Characters** | Characters linked on this PC, and the ones on your account still to link. |
 | **Chat** | Colours for emotes, out-of-character text and speech; RP names in the chat; channels handled; input tokens. |
-| **Roleplay** | Availability and position sharing; names, colours, titles and markers on nameplates; encounters log; hover tooltip (key, contents); new scene alerts (centre of the screen, Dalamud bubble or chat, server and language filters). |
-| **Notifications** | Events starting; alerts about your own scene (zone change, status removed, expiry approaching); server info bar indicators. |
-| **Misc** | Window opacity and blur, animated sky on profiles; language; version and release notes. |
+| **Roleplay** | Availability and position sharing; names, colours, titles and markers on nameplates; encounters log; hover tooltip (key, contents); new scene alerts (centre of the screen, Dalamud bubble or chat, server and language filters); relationship request alerts (screen, chat). |
+| **Notifications** | Events starting; alerts about your own scene (zone change, status removed, expiry approaching); Lifestream travel button; server info bar indicators. |
+| **Misc** | Window opacity and blur, animated sky on profiles; seasonal themes; language; version, release notes and a link to the official Discord. |
 
 ## Data and privacy
 
@@ -199,4 +215,5 @@ Open the settings with `/eorzea config` or the cog in the plugin installer.
 
 - The website: [eorzea.events](https://eorzea.events), and the [plugin overview](https://eorzea.events/plugin).
 - The full release notes open in the plugin: **Settings › Misc › About**.
+- The official Discord server, in French and English: the **Discord** entry in the menu, or **Settings › Misc › About**.
 - For a problem or a question, go through the website's [help page](https://eorzea.events/aide).

@@ -65,6 +65,20 @@ internal static class ReleaseNotes
     public static readonly ReleaseNote[] All =
     [
         new(
+            Version: "2.20.1",
+            TitleFr: "Le thème de la Fête des étoiles dès le 1er décembre",
+            TitleEn: "The Starlight Celebration theme from December 1st",
+            BodyFr: """
+                    - **Amélioration :** Le thème de la Fête des étoiles s'affiche dès le 1er décembre, premier jour du calendrier de l'Avent, et dure jusqu'à la fin de l'événement en jeu. Jusqu'ici, il attendait le début de l'événement, vers le 16 décembre.
+                    - **Nouveauté :** PlayerSync rejoint les services proposés dans « Codes de sync », quand tu modifies ta fiche RP.
+                    - **Correction :** Sur les fiches RP et les pages d'établissement, les services PlayerSync et Linkpearl s'affichent sous leur nom.
+                    """,
+            BodyEn: """
+                    - **Improvement:** The Starlight Celebration theme now appears from December 1st, the first day of the Advent calendar, and lasts until the end of the in-game event. Until now, it waited for the event to begin, around December 16th.
+                    - **New:** PlayerSync joins the services offered under "Sync codes" when you edit your RP profile.
+                    - **Fix:** On RP profiles and venue pages, the PlayerSync and Linkpearl services show their name.
+                    """),
+        new(
             Version: "2.20.0",
             TitleFr: "Une page pour tes relations",
             TitleEn: "A page for your relationships",

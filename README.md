@@ -19,6 +19,9 @@
 
 ---
 
+<!--
+Section masquée : les six captures de plugin/screenshots/ n'ont jamais été ajoutées au dépôt. Les y déposer sous ces noms, puis retirer ce commentaire.
+
 ## Aperçu
 
 <table>
@@ -53,6 +56,7 @@
     </td>
   </tr>
 </table>
+-->
 
 ## Sommaire
 
@@ -80,9 +84,9 @@ Le plugin se distribue par un dépôt personnalisé de Dalamud.
 
 Au premier lancement, l'écran d'accueil propose deux choix : **lier un personnage** ou **continuer sans compte**.
 
-Pour lier un personnage, connecte-toi dessus, puis clique sur le bouton de liaison : ton navigateur s'ouvre sur une page de confirmation d'eorzea.events. Confirme, et le plugin récupère seul son accès. Aucun jeton à copier.
+Pour lier un personnage, connecte-toi avec ce personnage, puis clique sur le bouton de liaison : ton navigateur s'ouvre sur une page de confirmation d'eorzea.events. Confirme, et le plugin récupère seul son accès. Aucun jeton à copier.
 
-Chaque personnage a son propre accès. Pour en lier un autre, connecte-toi dessus et tape `/eorzea link`.
+Chaque personnage a son propre accès. Pour en lier un autre, connecte-toi avec lui et tape `/eorzea link`.
 
 > [!TIP]
 > Sans compte, l'essentiel reste disponible. Le tableau ci-dessous montre ce qu'un personnage lié ajoute.
@@ -91,11 +95,13 @@ Chaque personnage a son propre accès. Pour en lier un autre, connecte-toi dessu
 |---|:---:|:---:|
 | Agenda des événements, annuaire des lieux | ✓ | ✓ |
 | Scènes ouvertes en cours | ✓ | ✓ |
-| Fiches publiques des rôlistes croisés | ✓ | ✓ |
+| Fiches publiques des rôlistes que tu croises | ✓ | ✓ |
 | Noms et titres RP sur les plaques, mise en forme du chat | ✓ | ✓ |
 | Carnet des rencontres | ✓ | ✓ |
+| Concours en cours et à venir | ✓ | ✓ |
 | Ouvrir une scène, te déclarer disponible | | ✓ |
 | Ta fiche RP, tes amis RP, tes relations | | ✓ |
+| Bloquer un personnage | | ✓ |
 
 ## Ce que fait le plugin
 
@@ -117,7 +123,7 @@ flowchart LR
     class S site
 ```
 
-**Autour de moi.** Les rôlistes qui se sont déclarés disponibles, classés par distance : à portée de vue, dans la région, ailleurs dans le monde. « Filtres » restreint la liste à ton monde, à une langue, un niveau de jeu ou une approche.
+**Autour de moi.** Les personnes qui se sont déclarées disponibles, et celles qui ont seulement le tag « Jeu de rôle » allumé avec une fiche visible, marquées « Tag JDR ». La liste les range par distance : à portée de vue, dans la région, ailleurs dans le monde ; dans chaque groupe, les personnes déclarées passent en premier. « Filtres » restreint la liste à ton monde, à une langue, à un niveau de jeu ou à une approche.
 
 **Rencontres.** Le carnet des personnages à fiche visible que tu as croisés, avec une note privée pour chacun. Ce carnet reste sur ton PC.
 
@@ -125,18 +131,22 @@ flowchart LR
 
 **Mon profil RP.** Jusqu'à trois fiches par personnage, dont une seule publique, celle que tu choisis. Les textes longs s'écrivent dans une fenêtre avec boutons de mise en forme et aperçu. La bannière, le portrait et la couleur d'accent réglés sur le site s'y affichent, ainsi que tes codes de synchronisation (Snowcloak, Umbra…), dont tu choisis qui peut les voir.
 
-**Relations.** Un clic droit sur un rôliste propose « Proposer une relation » : tu choisis le lien parmi neuf types et la personne reçoit une demande. La relation n'apparaît sur ta fiche et sur la sienne qu'une fois acceptée.
+**Relations.** La page rassemble les demandes de relation reçues, les relations de ta fiche publiée et les demandes que tu as envoyées. Sa pastille compte les demandes qui attendent ta réponse. Pour proposer un lien, fais un clic droit sur un personnage, puis **Eorzea Events › Proposer une relation** : tu choisis le lien parmi neuf types et la personne reçoit une demande. La relation n'apparaît sur ta fiche et sur la sienne qu'une fois acceptée, et une demande sans réponse expire au bout de 30 jours. Une demande reçue, ou une demande envoyée qui vient d'être acceptée, s'annonce à l'écran et dans le chat. Une relation en texte libre, pour un PNJ ou quelqu'un sans fiche, s'ajoute depuis la page.
 
-**Amis RP.** Les personnages à qui tu ouvres les sections réservées de ta fiche, ajoutés d'un clic droit sans qu'aucune notification ne parte. Un marqueur signale quand l'amitié est réciproque, et chaque ami peut porter une note privée.
+**Amis RP.** Les personnages à qui tu ouvres les sections réservées de ta fiche, ajoutés d'un clic droit sans qu'aucune notification ne parte. Un marqueur signale quand l'amitié est réciproque, et tu peux associer une note privée à chaque personnage.
+
+**Discord.** Ouvre dans ton navigateur l'invitation au serveur Discord officiel d'Eorzea Events.
+
+**Concours.** Les concours en cours et à venir, avec leurs lots, leurs dates et leurs conditions. L'inscription se fait sur le site, par le bouton « Participer sur le site ». Avec un personnage lié, chaque concours indique si tu y participes déjà. Une pastille s'allume quand un concours ouvre, et le concours mis en avant s'annonce en tête de fenêtre jusqu'à ce que tu fermes ce bandeau ou que tu y participes.
 
 ### Agenda
 
 **Événements.** Les soirées des quatorze prochains jours, regroupées par jour, avec recherche et filtres. Le détail d'un événement donne sa description entière, ses horaires, sa récurrence en clair, son affiche, l'adresse du lieu et le nombre de personnes inscrites et présentes. Une notification peut te prévenir quand un événement commence.
 
-**Lieux.** L'annuaire des établissements RP, à chercher par nom, serveur ou quartier.
+**Lieux.** L'annuaire des établissements RP, à chercher par nom ou dans leur description.
 
 > [!NOTE]
-> Avec [Lifestream](https://github.com/NightmareXIV/Lifestream) installé, le bouton « Y aller » d'un événement ou d'un lieu t'y conduit. Sans Lifestream, le bouton n'apparaît pas.
+> Avec [Lifestream](https://github.com/NightmareXIV/Lifestream) installé, le bouton « Y aller (Lifestream) » t'emmène au lieu d'un événement ou à un établissement dont l'adresse est complète. Sans Lifestream, ou avec l'option « Proposer le voyage via Lifestream » décochée dans l'onglet **Notifications** des paramètres, le bouton n'apparaît pas.
 
 ### Actualités
 
@@ -146,10 +156,15 @@ Les actualités du site se lisent dans le plugin, images comprises. L'actualité
 
 - **Plaques de nom.** Quand une fiche est publique et le tag « Jeu de rôle » allumé, le nom RP remplace le nom du personnage, dans la couleur de la fiche, et le titre RP remplace le titre. « Dispo RP » s'affiche à la place du titre quand la personne est disponible, et un glyphe précède le nom de tes amis RP. Le ciblage et le clic droit visent toujours le personnage réel.
 - **Discussion.** Les noms RP apparaissent dans le chat ; les emotes, le hors jeu et les répliques prennent leurs couleurs. Le message que tu envoies n'est jamais modifié.
-- **Infobulle.** En maintenant <kbd>Ctrl</kbd> sur un rôliste disponible, tu vois son nom RP, son état et son coup d'œil sans ouvrir sa fiche. La touche se change, ou se retire, dans les paramètres.
-- **Clic droit sur un personnage.** Consulter sa fiche, l'ajouter en ami RP, lui proposer une relation.
+- **Infobulle.** En maintenant la touche <kbd>Ctrl</kbd> enfoncée pendant que tu survoles un personnage disponible pour le RP, tu vois son nom RP, son état et son coup d'œil sans ouvrir sa fiche. La touche se change, ou se retire, dans les paramètres.
+- **Clic droit sur un personnage.** Les entrées du plugin sont réunies dans un sous-menu « Eorzea Events » : voir sa fiche RP, le trouver sur la carte, lui écrire une note privée, l'ajouter en ami RP, lui proposer une relation ou le bloquer, selon ce que permet sa fiche. Avec un personnage lié, tu peux choisir « Voir la fiche RP » sur tout personnage que tu croises : sa fiche s'ouvre si elle est visible en jeu.
+- **Bloquer.** Après confirmation, tes personnages et le sien ne peuvent plus se proposer de relation, s'ajouter en ami RP ni rejoindre leurs RP ouverts, et ce qui vous liait est retiré. Aucune notification n'est envoyée. « Débloquer » se trouve au même endroit.
 - **Barre de statut de Dalamud.** Une entrée montre ta disponibilité et compte les scènes (R) et les événements (E) en cours. Un clic gauche ouvre la fenêtre, un clic droit change ta disponibilité.
 - **Réduire à la barre de titre.** La fenêtre principale se replie en une barre, d'où tu changes ta disponibilité.
+
+### Thèmes saisonniers
+
+Pendant les fêtes saisonnières du jeu, de la Fête de la transition à la Fête des étoiles, le plugin en prend les couleurs aux dates annoncées par Square Enix, et chaque fête cache ses surprises. Seul le thème de la Fête des étoiles commence plus tôt, dès le 1er décembre. Le réglage se trouve dans **Paramètres › Divers › Thèmes saisonniers** : les thèmes suivent la date, ou tu gardes la Nuit dorée toute l'année ; le décor animé et les surprises se désactivent séparément.
 
 ### Langues
 
@@ -162,6 +177,7 @@ Français, anglais, allemand, italien et espagnol. Le plugin suit la langue du c
 | `/eorzea` | Ouvre la fenêtre principale |
 | `/eorzea config` | Ouvre les paramètres |
 | `/eorzea link` | Lie le personnage connecté |
+| `/eorzea relations` | Ouvre la page Relations |
 | `/eorzea rp <texte>` | Remplace les jetons du texte et copie le résultat |
 
 `/eorzea rp` remplace des jetons par des noms RP, affiche le résultat dans le chat pour que tu le relises, et le copie dans le presse-papiers. Il ne reste qu'à le coller avec <kbd>Ctrl</kbd>+<kbd>V</kbd>. Le plugin n'envoie rien à ta place.
@@ -169,11 +185,11 @@ Français, anglais, allemand, italien et espagnol. Le plugin suit la langue du c
 | Jeton | Remplacé par |
 |---|---|
 | `%xt` | le nom RP de ta cible |
-| `%xtf` · `%xtl` | son prénom RP · son nom RP |
+| `%xtf` · `%xtl` | son prénom RP · son nom de famille RP |
 | `%xp` | ton nom RP |
-| `%xpf` · `%xpl` | ton prénom RP · ton nom RP |
+| `%xpf` · `%xpl` | ton prénom RP · ton nom de famille RP |
 
-Par exemple, `/eorzea rp *salue %xtf d'un signe de tête*` copie `*salue Elyne d'un signe de tête*` si ta cible s'appelle Elyne Valcourt en RP. Sans nom RP connu, le jeton prend le nom du personnage.
+Par exemple, `/eorzea rp *adresse un signe de tête à %xtf*` copie `*adresse un signe de tête à Elyne*` si ta cible s'appelle Elyne Valcourt en RP. Sans nom RP connu, le jeton prend le nom du personnage.
 
 ## Paramètres
 
@@ -183,9 +199,9 @@ Les paramètres s'ouvrent par `/eorzea config` ou par l'engrenage du gestionnair
 |---|---|
 | **Personnages** | Les personnages liés sur ce PC, et ceux de ton compte qui restent à lier. |
 | **Discussion** | Couleur des emotes, du hors jeu et des répliques ; noms RP dans le chat ; canaux traités ; jetons de saisie. |
-| **Rôleplay** | Disponibilité et partage de position ; noms, couleurs, titres et marqueurs sur les plaques ; carnet des rencontres ; infobulle de survol (touche, contenu) ; alertes des nouvelles scènes (centre de l'écran, bulle Dalamud ou chat, filtres par serveur et par langue). |
-| **Notifications** | Événements qui commencent ; alertes de ta propre scène (changement de zone, tag retiré, expiration proche) ; indicateurs de la barre de statut. |
-| **Divers** | Opacité et flou des fenêtres, animation du ciel des fiches ; langue ; version et notes de version. |
+| **Rôleplay** | Disponibilité et partage de position ; noms, couleurs, titres et marqueurs sur les plaques ; carnet des rencontres ; infobulle de survol (touche, contenu) ; alertes des nouvelles scènes (centre de l'écran, bulle Dalamud ou chat, filtres par serveur et par langue) ; alertes des demandes de relation (écran, chat). |
+| **Notifications** | Événements qui commencent ; alertes de ta propre scène (changement de zone, tag retiré, expiration proche) ; bouton de voyage Lifestream ; indicateurs de la barre de statut. |
+| **Divers** | Opacité et flou des fenêtres, animation du ciel des fiches ; thèmes saisonniers ; langue ; version, notes de version et lien vers le Discord officiel. |
 
 ## Données et vie privée
 
@@ -199,4 +215,5 @@ Les paramètres s'ouvrent par `/eorzea config` ou par l'engrenage du gestionnair
 
 - Le site : [eorzea.events](https://eorzea.events), et la [présentation du plugin](https://eorzea.events/plugin).
 - Les notes de version complètes s'ouvrent dans le plugin : **Paramètres › Divers › À propos**.
+- Le serveur Discord officiel, en français et en anglais : entrée **Discord** du menu, ou **Paramètres › Divers › À propos**.
 - Pour un problème ou une question, passe par la [page d'aide](https://eorzea.events/aide) du site.

@@ -129,7 +129,7 @@ flowchart LR
 
 ### Community
 
-**My RP profile.** Up to three profiles per character, only one of them public, the one you choose. Long texts are written in a dedicated window with formatting buttons and a preview. The banner, portrait and accent colour set on the website are shown, along with your sync codes (Snowcloak, Umbra…), and you choose who can see them.
+**My RP profile.** Up to three profiles per character, only one of them public, the one you choose. Long texts are written in a dedicated window with formatting buttons and a preview. The banner, portrait and accent colour set on the website are shown, along with your sync codes (Snowcloak, Umbra…), and you choose who can see them. You can set separate audiences for your character’s appearance, personality and background. You can show everyone what your character looks like and keep their background to yourself.
 
 **Relationships.** The page gathers the relationship requests you received, the relationships on your published profile and the requests you sent. Its badge counts the requests awaiting your reply. To propose a tie, right-click a character, then **Eorzea Events › Propose a relationship**: you pick the tie among nine kinds and the other person receives a request. The relationship appears on both profiles only once they accept, and an unanswered request expires after 30 days. A request you receive, or a request you sent that has just been accepted, shows up on screen and in the chat. A free-text relationship, for an NPC or someone without a profile, can be added from the page.
 

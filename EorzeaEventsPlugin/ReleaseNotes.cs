@@ -65,6 +65,18 @@ internal static class ReleaseNotes
     public static readonly ReleaseNote[] All =
     [
         new(
+            Version: "2.20.2",
+            TitleFr: "Montre l’apparence de ton personnage sans dévoiler son histoire",
+            TitleEn: "Show your character’s appearance without revealing their background",
+            BodyFr: """
+                    - **Nouveauté :** Dans « Visibilité » sur ta fiche RP, tu peux choisir séparément qui voit l’apparence, la personnalité et l’histoire de ton personnage.
+                    - **Nouveauté :** Les trois textes reprennent ton ancien réglage « Description ». Tu peux maintenant montrer l’apparence à tout le monde, réserver la personnalité à tes amis RP et garder l’histoire pour toi.
+                    """,
+            BodyEn: """
+                    - **New:** Under “Visibility” on your RP profile, you can choose a separate audience for your character’s appearance, personality and background.
+                    - **New:** All three texts inherit your previous “Description” setting. You can now show everyone your character’s appearance, share their personality with your RP friends and keep their background to yourself.
+                    """),
+        new(
             Version: "2.20.1",
             TitleFr: "Le thème de la Fête des étoiles dès le 1er décembre",
             TitleEn: "The Starlight Celebration theme from December 1st",

@@ -285,7 +285,7 @@ internal sealed class RpProfilePage(Configuration config)
     // ci-dessous sont lus par position, tout décalage réglerait une section sur
     // l'audience d'une autre.
     private static readonly string[] SectionKeys =
-        ["identity", "hooks", "glance", "gallery", "traits", "belonging", "description", "relations", "limits", "links", "sync"];
+        ["identity", "hooks", "glance", "gallery", "traits", "belonging", "appearance", "personality", "background", "relations", "limits", "links", "sync"];
 
     /// <summary>
     /// Audiences, de la plus large à la plus étroite, dans le même ordre que
@@ -340,7 +340,7 @@ internal sealed class RpProfilePage(Configuration config)
     /// <c>RP_SECTIONS</c> (src/lib/rp-vocabulary.ts).
     /// </summary>
     private static readonly string[] SectionDefaultKeys =
-        ["public", "public", "public", "public", "public", "owner", "public", "owner", "public", "public", "owner"];
+        ["public", "public", "public", "public", "public", "owner", "public", "public", "public", "owner", "public", "public", "owner"];
 
     /// <summary>
     /// Les Douze, dans l'ordre du serveur, précédés d'une entrée vide : l'index
@@ -1145,6 +1145,13 @@ internal sealed class RpProfilePage(Configuration config)
         _visStaffBadge = p?.StaffBadgeVisible ?? false;
 
         var audience = ParseSectionVisibility(p?.SectionVisibility);
+        // Les anciennes fiches et les sauvegardes compactes partagent ce repli.
+        if (audience.TryGetValue("description", out var description))
+        {
+            audience.TryAdd("appearance", description);
+            audience.TryAdd("personality", description);
+            audience.TryAdd("background", description);
+        }
         for (var i = 0; i < SectionKeys.Length; i++)
         {
             var stored = audience.TryGetValue(SectionKeys[i], out var value) ? value : null;
@@ -2228,12 +2235,7 @@ internal sealed class RpProfilePage(Configuration config)
     /// <summary>
     /// Ce que le personnage est : son allure, son caractère, son passé.
     ///
-    /// Séparé des limites, avec lesquelles ces blocs voisinaient. Le regroupement
-    /// venait de leur forme, trois pavés de texte rédigés sur le site, non de
-    /// leur sens : décrire un personnage et dire ce qu'on refuse de jouer sont
-    /// deux sujets, et la confidentialité les distingue déjà (« description » et
-    /// « limits » y sont deux sections d'audience). Rangés ensemble, l'apparence
-    /// se retrouvait à l'écart des traits physiques, qui disent la même chose.
+    /// Chaque texte a sa propre audience dans les réglages de visibilité.
     /// </summary>
     private void DrawDescription(Loc l)
     {
@@ -2456,7 +2458,9 @@ internal sealed class RpProfilePage(Configuration config)
         "gallery"     => l.RpProfileGallery,
         "traits"      => l.RpProfileTraits,
         "belonging"   => l.RpProfileBelonging,
-        "description" => l.RpProfileDescription,
+        "appearance"  => l.RpProfileAppearance,
+        "personality" => l.RpProfilePersonality,
+        "background"  => l.RpProfileBackground,
         "relations"   => l.RpProfileRelations,
         "limits"      => l.RpProfileLimits,
         "links"       => l.RpProfileLinks,
@@ -2762,6 +2766,13 @@ internal sealed class RpProfilePage(Configuration config)
             request.SectionVisibility = SectionKeys
                 .Select((section, i) => (section, audience: AudienceKeys[_sectionAudience[i]]))
                 .ToDictionary(entry => entry.section, entry => entry.audience);
+        }
+        else
+        {
+            // From() a aussi copié ces valeurs depuis la fiche en cache.
+            request.IsPublic = null;
+            request.SearchIndexable = null;
+            request.SectionVisibility = null;
         }
 
         var key = _loadedFor;

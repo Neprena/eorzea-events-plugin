@@ -3,7 +3,7 @@
   "Author": "Neprena",
   "Description": "Gère tes sessions RP Eorzea Events directement depuis le jeu.",
   "Punchline": "Sessions RP Eorzea Events en un clic.",
-  "Changelog": "Le thème de la Fête des étoiles s'affiche dès le 1er décembre, premier jour du calendrier de l'Avent, et dure jusqu'à la fin de l'événement en jeu. PlayerSync rejoint les services proposés dans les codes de sync de ta fiche RP. L'historique complet des nouveautés est dans le plugin.",
+  "Changelog": "Dans « Visibilité » sur ta fiche RP, tu choisis séparément qui voit l’apparence, la personnalité et l’histoire de ton personnage. Ces trois textes gardent ton ancien réglage « Description » jusqu’à ce que tu le modifies. L'historique complet est dans le plugin.",
   "InternalName": "EorzeaEventsPlugin",
   "RepoUrl": "https://github.com/Neprena/eorzea-events-plugin",
   "Tags": [

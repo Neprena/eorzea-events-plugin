@@ -129,7 +129,7 @@ flowchart LR
 
 ### Communauté
 
-**Mon profil RP.** Jusqu'à trois fiches par personnage, dont une seule publique, celle que tu choisis. Les textes longs s'écrivent dans une fenêtre avec boutons de mise en forme et aperçu. La bannière, le portrait et la couleur d'accent réglés sur le site s'y affichent, ainsi que tes codes de synchronisation (Snowcloak, Umbra…), dont tu choisis qui peut les voir.
+**Mon profil RP.** Jusqu'à trois fiches par personnage, dont une seule publique, celle que tu choisis. Les textes longs s'écrivent dans une fenêtre avec boutons de mise en forme et aperçu. La bannière, le portrait et la couleur d'accent réglés sur le site s'y affichent, ainsi que tes codes de synchronisation (Snowcloak, Umbra…), dont tu choisis qui peut les voir. Tu règles séparément la visibilité des textes qui décrivent l'apparence, la personnalité et l'histoire de ton personnage. Tu peux ainsi montrer son apparence à tout le monde et garder son histoire pour toi.
 
 **Relations.** La page rassemble les demandes de relation reçues, les relations de ta fiche publiée et les demandes que tu as envoyées. Sa pastille compte les demandes qui attendent ta réponse. Pour proposer un lien, fais un clic droit sur un personnage, puis **Eorzea Events › Proposer une relation** : tu choisis le lien parmi neuf types et la personne reçoit une demande. La relation n'apparaît sur ta fiche et sur la sienne qu'une fois acceptée, et une demande sans réponse expire au bout de 30 jours. Une demande reçue, ou une demande envoyée qui vient d'être acceptée, s'annonce à l'écran et dans le chat. Une relation en texte libre, pour un PNJ ou quelqu'un sans fiche, s'ajoute depuis la page.
 
